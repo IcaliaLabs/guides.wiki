@@ -185,3 +185,41 @@ Also, ensure the script has execute permissions:
 ```bash
 chmod +x development-entrypoint
 ```
+
+### 2.3: Configuring bower to allow installing dependencies as root:
+
+You'll need to configure bower to do that. Add the `"allow_root" : true` value inside the `.bowerrc` file:
+
+```json
+{
+  "directory": "bower_components",
+  "analytics": false,
+  "allow_root": true
+}
+```
+
+Now we're good to go!
+
+## 3: Running the app for the first time.
+
+Up to this point, the ember app is ready to commit and push to a Git repository, and share it with the rest of the team!
+
+With a freshly-cloned copy of the project, you'll want to fire it up. Remember that it may take a little while for the NPM/bower dependencies to install upon the first run:
+
+```bash
+docker-compose up -d && docker attach myemberapp_web_1
+```
+
+To use ember-cli commands inside the container:
+
+```
+# Running commands from the host inside a running container:
+docker-compose exec web ember generate route home
+
+# Running bash inside a running container to issue more commands:
+docker-compose exec web bash
+
+# Running commands without a running container - change `bash`
+# to whatever you want to run:
+docker-compose run --rm web bash
+```
