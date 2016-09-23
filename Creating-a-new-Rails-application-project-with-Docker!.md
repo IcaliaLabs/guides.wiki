@@ -250,9 +250,8 @@ services:
       # Mounts the app code (".") into the container's "/usr/src/app"
       # folder:
       - .:/usr/src/app
-      # Mounts a persistable volume in the installed gems folder, so we
-      # can add gems to the app without having to build the development
-      # image again:
+      # Mounts a persistable volume in the installed gems folder, so we can add
+      # gems to the app without having to build the development image again:
       - app-gems:/usr/local/bundle
     # Keeps the stdin open, so we can attach to our app container's process
     # and do stuff such as `byebug` or `binding.pry`:
