@@ -4,9 +4,11 @@
 
 I should also note that this exact process applies for any nodejs app.
 
-## No more caveats
+## Caveats
 
-File watching for changes on OSX and Windows was a minor issue a few months back. Not an issue today, as Docker for Mac and Docker for Windows allows inotify on files to work :)
+File watching for changes on OSX and Windows was a minor issue a few months back. That's not an issue today, as Docker for Mac and Docker for Windows allows inotify on files to work :)
+
+However, a shortcoming inherent of anything NodeJS will amplify when working on Docker for Mac/Windows: Dependencies are stored **INSIDE** the app project folder, and the dependency list **IS INVARIABLY HUGE** (i.e. there will be a LOT of files). Mix in the fact that the performance of the shared filesystem between your host and your app container is slower than native, and you'll realize you'll need a little bit of patience than usual.
 
 ## 1: Create the ember app
 
@@ -50,5 +52,25 @@ RUN set -ex \
 
 Once we have this, let's build the image using plain Docker. I recommend you run this on an empty folder, so we spend no time passing the folder contents into the build context:
 ```bash
-docker build --pull --rm -t my-namespace/my-app:development -f dev.Dockerfile .
+docker build --pull --rm -t my-namespace/my-ember-app:development -f dev.Dockerfile .
 ```
+
+### 1.2 Create the project skeleton
+
+Now that we've successfully built our development image, let's use it to create the project:
+
+```bash
+docker run --rm -v $(pwd):/usr/src/app -ti my-namespace/my-ember-app:development bash ; cd my-ember-app
+
+# Once inside the container, let ember-cli create the app skeleton for you - we'll skip the dependency installation, as the dependency list is HUGE and it may hang the terminal:
+ember new my-ember-app --skip-npm --skip-bower
+
+# Now, let's move our development Dockerfile inside the project:
+mv dev.Dockerfile my-ember-app/
+
+# Exit the container to see the project skeleton in your host:
+exit
+
+# Voilá! Now you'll be inside the project on your host
+```
+
