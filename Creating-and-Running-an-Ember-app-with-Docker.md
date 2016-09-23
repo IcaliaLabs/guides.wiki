@@ -137,7 +137,7 @@ will help us to check if the dependencies have been installed or not:
 
 # The Docker App Container's development entrypoint.
 # This is a script used by the project's Docker development environment to
-# setup the app containers and databases upon runnning.
+# install the app dependencies automatically upon runnning.
 set -e
 
 : ${APP_PATH:="/usr/src/app"}
@@ -151,23 +151,31 @@ function lock_setup { mkdir -p $APP_TEMP_PATH && touch $APP_SETUP_LOCK; }
 function unlock_setup { rm -rf $APP_SETUP_LOCK; }
 function wait_setup { echo "Waiting for app setup to finish..."; sleep $APP_SETUP_WAIT; }
 
-# 2: 'Unlock' the setup process if the script exits prematurely:
-trap unlock_setup HUP INT QUIT KILL TERM EXIT
+# 2: Specify a default command, in case it wasn't issued:
+if [ -z "$1" ]; then set -- ember server --live-reload-port 35730 "$@"; fi
 
-# 3: Wait until the setup 'lock' file no longer exists:
-while [ -f $APP_SETUP_LOCK ]; do wait_setup; done
+# 3: Run the setup routine if the command is 'ember':
+if [[ "$1" = "ember" ]]
+then
 
-# 4: 'Lock' the setup process, to prevent a race condition with
-# another container trying to install dependencies:
-lock_setup
+  # 3.1: 'Unlock' the setup process if the script exits prematurely:
+  trap unlock_setup HUP INT QUIT KILL TERM EXIT
 
-# 5: Check or install npm/bower dependencies:
-check-dependencies || npm install && bower install
+  # 3.2: Wait until the setup 'lock' file no longer exists:
+  while [ -f $APP_SETUP_LOCK ]; do wait_setup; done
 
-# 6: 'Unlock' the setup process:
-unlock_setup
+  # 3.3: 'Lock' the setup process, to prevent a race condition with
+  # another container trying to install dependencies:
+  lock_setup
 
-# 9: Execute the given or default command:
+  # 3.4: Check or install npm/bower dependencies:
+  check-dependencies || npm install && bower install
+
+  # 3.5: 'Unlock' the setup process:
+  unlock_setup
+fi
+
+# 4: Execute the given or default command:
 exec "$@"
 
 ```
