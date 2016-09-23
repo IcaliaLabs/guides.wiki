@@ -5,8 +5,8 @@ Feel free to give feedback, or add any on the corresponding category.
 ## Setup application
 
 * [Running a Rails application with Docker](https://github.com/IcaliaLabs/guides/wiki/Running-a-Rails-application-with-Docker)
-* [Setup staging environment with Rails]()
-* [Start a gem]()
+* [Setup staging environment with Rails](https://github.com/IcaliaLabs/guides/wiki/Setup-staging-environment-with-Rails)
+* [Start a gem](https://github.com/IcaliaLabs/guides/wiki/Start-a-gem)
 * [Setup development certificates for iOS](https://github.com/IcaliaLabs/guides/wiki/Setup-development-certificates-for-iOS)
 
 ## Configuration
@@ -30,6 +30,6 @@ Feel free to give feedback, or add any on the corresponding category.
 
 ## Goodies
 
-* [Sync staging & production databases with heroku]()
+* [Sync staging & production databases with heroku](https://github.com/IcaliaLabs/guides/wiki/Sync-staging-&-production-databases-with-heroku)
 * [Dockerize a Rails application](https://github.com/IcaliaLabs/guides/wiki/Dockerize-a-Rails-application)
 * [Dockerize an Ember application](https://github.com/IcaliaLabs/guides/wiki/Dockerize-an-ember-application)
