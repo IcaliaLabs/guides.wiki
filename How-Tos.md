@@ -7,6 +7,7 @@ Feel free to give feedback, or add any on the corresponding category.
 * [Running a Rails application with Docker]()
 * [Setup staging environment with Rails]()
 * [Start a gem]()
+* [Setup development certificates for iOS]()
 
 ## Configuration
 
@@ -21,6 +22,10 @@ Feel free to give feedback, or add any on the corresponding category.
 * [Deploy to Microsoft Azure with Docker & Rancher]()
 * [Deploy to Digital Ocean with Docker & Rancher]()
 * [Deploy to AWS with Docker & Rancher]()
+* [Setup distribution certificates for iOS]()
+* [Setup push certificates for iOS]()
+
+
 
 ## Goodies
 
