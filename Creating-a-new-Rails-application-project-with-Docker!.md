@@ -289,7 +289,7 @@ end
 
 We're almost done, but due to the fact that we've not created any migration or table just yet, If we try to start the project now, when the `development-entrypoint` script hits the `setup` command, it will fail after creating the database, because there's no database schema to install...
 
-So we'll need to create the database (and also re-create the missing Gemfile.lock file!) before we can finally commit the code into Git and share it with our fellow teammates:
+So we'll need to create the database (and also re-create the missing Gemfile.lock file!) and work out our first database migration before we can finally commit some code into Git and share it with our fellow teammates:
 
 ```bash
 # This will run bash again in our development container, this time with the database online via Compose:
@@ -301,8 +301,32 @@ bundle
 # Next, let's create the database:
 rails db:create
 
-# Exit when we finish:
+# This is the ideal point where we should create our first scaffold:
+rails g scaffold post title:string body:text
+
+# Now we run 'migrate' to create our first schema dump:
+rails db:migrate
+
+# Let's exit back into our host:
 exit
 
 # We should be now back in our host :)
 ```
+
+Now we're ready to share our code. The only thing needed from now on to run the project is the following commands:
+
+```bash
+# Start the whole project:
+docker-compose up -d # Visit http://localhost:3000 to see it running!
+
+# Attach our terminal to the 'web' container (it must be running):
+docker attach myapp_web_1 # Notice that we use the created container name, not the service name
+
+# Run one-off commands when the web container is not running:
+docker-compose run --rm web bash # or `rails console`, etc
+
+# Run commands inside a running container:
+docker-compose exec web bash
+```
+
+You and your teammates can try these same commands on a freshly cloned copy of the project, and see it running in a matter of minutes.
