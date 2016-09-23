@@ -8,8 +8,10 @@ The idea is to mount the current folder into a temporary Ruby container using th
 
 ```bash
 # Start bash inside a Ruby container:
-docker run --rm -v $(pwd):/usr/src -w /usr/src -ti ruby:2.3.1 bash
+docker run --rm -v $(pwd):/usr/src -w /usr/src -ti ruby:2.3.1 bash ; cd my_app
 ```
+
+Curious about the `; cd my_app` part? When we finish the next step, we'll be inside our newly created project folder.
 
 A quick explanation of the command flags and options for our initial `docker run` command:
  - `--rm` will remove the container and it's contents after we finish - the project skeleton will remain in our filesystem, tho, as we're...
@@ -42,8 +44,7 @@ rails new my_app --database=postgresql --skip-bundle
 # We've finished! Let's exit the container and look for our newly generated project skeleton:
 exit
 
-# Back in the host, let's change into our new app directory:
-cd my_app
+# Now you'll notice that your'e looking to the actual project files in your host :)
 ```
 
 ## 2: Complete the project
