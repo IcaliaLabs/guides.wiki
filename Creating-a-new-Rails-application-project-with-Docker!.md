@@ -176,4 +176,50 @@ services:
     tty: true # allows us to send signals (CTRL+C, CTRL+P + CTRL+Q) into the container:
     environment:
       DATABASE_URL: postgres://postgres:s0m3p4ss@db:5432/my_app_development # Notice that this is the DB we'll use
+      RAILS_LOG_TO_STDOUT: "true" # We'll use this to make the log output gets directed to Docker
+```
+
+### 2.3 Edit the database.yml file
+We'll need to edit our `config/database.yml` file so it can use the `DATABASE_URL` environment variable:
+```yml
+default: &default
+  encoding: unicode
+  # Schema search path. The server defaults to $user,public
+  schema_search_path: partitioning,public
+  # For details on connection pooling, see rails configuration guide
+  # http://guides.rubyonrails.org/configuring.html#database-pooling
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # Minimum log levels, in increasing order:
+  #   debug5, debug4, debug3, debug2, debug1,
+  #   log, notice, warning, error, fatal, and panic
+  # Defaults to warning.
+  min_messages: log
+
+development:
+  <<: *default
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+
+# Production database configuration - bigger pool size, lower log level:
+production:
+  <<: *default
+  min_messages: notice
+```
+
+### 2.4: Edit the development environment logger to output to STDOUT (which Docker Compose will catch)
+
+Add the following to the `config/environments/development.rb` file:
+```ruby
+Rails.application.configure do
+  # ....
+  if ENV["RAILS_LOG_TO_STDOUT"].present?
+    logger           = ActiveSupport::Logger.new(STDOUT)
+    logger.formatter = config.log_formatter
+    config.logger    = ActiveSupport::TaggedLogging.new(logger)
+  end
+end
 ```
