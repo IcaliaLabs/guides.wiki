@@ -223,8 +223,8 @@ services:
   postgres:
     image: postgres:9.5.4 # We'll use the official postgres image.
     volumes:
-      # Mounts a persistable volume inside the postgres data folder, so we don't
-      # lose the created databases when this container is removed.
+      # Mounts a persistable volume inside the postgres data folder, so
+      # we don't lose the created databases when this container is removed.
       - postgres-data:/var/lib/postgresql/data
     environment:
       # The password we'll use to access the databases:
@@ -238,22 +238,24 @@ services:
     image: my-namespace/my-app:development
     command: rails server -b 0.0.0.0 -p 3000
     ports:
-      # This will bind your port 3000 with the container's port 3000, so we can
-      # use 'http://localhost:3000' to see our Rails app:
+      # This will bind your port 3000 with the container's port 3000, so
+      # we can use 'http://localhost:3000' to see our Rails app:
       - 3000:3000
     links:
-      # Makes the postgres service a dependency for our app, and also makes it
-      # visible at the 'db' hostname from this container:
+      # Makes the postgres service a dependency for our app, and also 
+      # makes it visible at the 'db' hostname from this container:
       - postgres:db
     entrypoint: /usr/src/app/development-entrypoint
     volumes:
-      # Mounts the app code (".") into the container's "/usr/src/app" folder:
+      # Mounts the app code (".") into the container's "/usr/src/app"
+      # folder:
       - .:/usr/src/app
-      # Mounts a persistable volume in the installed gems folder, so we can add
-      # gems to the app without having to build the development image again:
+      # Mounts a persistable volume in the installed gems folder, so we
+      # can add gems to the app without having to build the development
+      # image again:
       - app-gems:/usr/local/bundle
-    # Keeps the stdin open, so we can attach to our app container's process and
-    # do stuff such as `byebug` or `binding.pry`:
+    # Keeps the stdin open, so we can attach to our app container's process
+    # and do stuff such as `byebug` or `binding.pry`:
     stdin_open: true
     # Allows us to send signals (CTRL+C, CTRL+P + CTRL+Q) into the container:
     tty: true
