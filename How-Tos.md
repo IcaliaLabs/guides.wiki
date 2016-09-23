@@ -2,3 +2,28 @@ Here we provide a bunch of articles describing how to setup a rails application 
 
 Feel free to give feedback, or add any on the corresponding category.
 
+## Setup application
+
+* [Running a Rails application with Docker]()
+* [Setup staging environment with Rails]()
+* [Start a gem]()
+
+## Configuration
+
+* [Domain configuration using Heroku & GoDaddy]()
+* [Mailgun configuration for production]()
+* [Sendgrid configuration for production]()
+* [Setup Carrierwave & Rails for AWS]()
+
+## Deployment
+
+* [Setup Rails application for production]()
+* [Deploy to Microsoft Azure with Docker & Rancher]()
+* [Deploy to Digital Ocean with Docker & Rancher]()
+* [Deploy to AWS with Docker & Rancher]()
+
+## Goodies
+
+* [Sync staging & production databases with heroku]()
+* [Dockerize a Rails application]()
+* [Dockerize an ember application]()
