@@ -192,7 +192,9 @@ fi
 
 # 10: Execute the given or default command:
 exec "$@"
-```  
+```
+
+Be sure to add execute permissions to the file by running `chmod +x development-entrypoint` after creating this file.
 
 ### 2.3 Create the Docker Compose file:
 
