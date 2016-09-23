@@ -232,7 +232,7 @@ services:
     stdin_open: true # Keeps the stdin open, so we can attach to our app container's process and do byebug stuff
     tty: true # allows us to send signals (CTRL+C, CTRL+P + CTRL+Q) into the container:
     environment:
-      DATABASE_URL: postgres://postgres:s0m3p4ss@db:5432/my_app_development # Notice that this is the DB we'll use
+      DATABASE_URL: postgres://postgres:s0m3p455@db:5432/my_app_development # Notice that this is the DB we'll use
       RAILS_LOG_TO_STDOUT: "true" # We'll use this to make the log output gets directed to Docker
 ```
 
