@@ -1,5 +1,3 @@
-# Creating a new Rails application with Docker
-
 You certainly won't need anything installed other than Docker to create Ruby apps...
 
 ## 1: Generating the project
