@@ -210,7 +210,7 @@ With a freshly-cloned copy of the project, you'll want to fire it up. Remember t
 docker-compose up -d && docker attach myemberapp_web_1
 ```
 
-You'll want to see it in action at [http://localhost:4200](http://localhost:4200 :)
+You'll want to see it in action at [http://localhost:4200](http://localhost:4200) :)
 
 To use ember-cli commands inside the container:
 
