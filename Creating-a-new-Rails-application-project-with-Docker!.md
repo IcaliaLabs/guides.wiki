@@ -138,6 +138,7 @@ spec/
 # 3.3: bundler stuff
 .bundle/*
 ```
+
 ### 2.2 Create a development entrypoint
 
 An 'entrypoint' in Docker-land is an executable script that is run at the container start, and it's the perfect place to - for example - check if the project's database is installed, or install it otherwise. That way, the database is created automatically when we start working on the project. This is an very robust example development entrypoint: create the `development-entrypoint` file at the root of the project:
