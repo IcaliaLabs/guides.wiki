@@ -239,7 +239,9 @@ services:
 ```
 
 ### 2.3 Edit the database.yml file
-We'll need to edit our `config/database.yml` file so it can use the `DATABASE_URL` environment variable:
+
+We'll need to remove any configuration related to the environment (hostnames, users, passwords) from the `config/database.yml` file so it can use the data in the `DATABASE_URL` environment variable instead:
+
 ```yml
 default: &default
   encoding: unicode
@@ -271,7 +273,7 @@ production:
 
 ### 2.4: Edit the development environment logger to output to STDOUT (which Docker Compose will catch)
 
-Add the following to the `config/environments/development.rb` file:
+Edit the `config/environments/development.rb` file so it includes the `if ENV["RAILS_LOG_TO_STDOUT"].present?` block:
 ```ruby
 Rails.application.configure do
   # ....
