@@ -287,9 +287,9 @@ end
 
 ## 3: Running the app for the very very very first time
 
-We're almost done, but due to the fact that we've not created any migration or table just yet, when the `development-entrypoint` script hits the `setup` command, it will create the database and then fail, because there's no database schema to install...
+We're almost done, but due to the fact that we've not created any migration or table just yet, If we try to start the project now, when the `development-entrypoint` script hits the `setup` command, it will fail after creating the database, because there's no database schema to install...
 
-So we'll need to start working a bit right now, before you finally commit the code into Git and share it with your fellow teammates. Run:
+So we'll need to create the database (and also re-create the missing Gemfile.lock file!) before we can finally commit the code into Git and share it with our fellow teammates:
 
 ```bash
 # This will run bash again in our development container, this time with the database online via Compose:
@@ -301,9 +301,8 @@ bundle
 # Next, let's create the database:
 rails db:create
 
-# Now let's exit:
+# Exit when we finish:
 exit
 
-# You must be now back in your Host :)
-
+# We should be now back in our host :)
 ```
