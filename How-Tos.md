@@ -15,6 +15,9 @@ Feel free to give feedback, or add any on the corresponding category.
 * [Mailgun configuration for production]()
 * [Sendgrid configuration for production]()
 * [Setup Carrierwave & Rails for AWS]()
+* [Setup Rubocop for Rails apps]()
+* [Setup Reek for Rails apps]()
+* [Setup Codeclimate for Rails apps]()
 
 ## Deployment
 
