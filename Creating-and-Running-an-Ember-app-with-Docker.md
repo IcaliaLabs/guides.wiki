@@ -114,7 +114,8 @@ services:
     tty: true
     
     ports:
-      # Bind the host's 4200 port to the container's ember app server port 4200:
+      # Bind the host's 4200 port to the container's ember app server
+      # port 4200:
       - 4200:4200
       # Bind the host's 35730 port to the container's ember cli live reload
       # server port 35730:
