@@ -11,8 +11,6 @@ The idea is to mount the current folder into a temporary Ruby container using th
 docker run --rm -v $(pwd):/usr/src -w /usr/src -ti ruby:2.3.1 bash ; cd my_app
 ```
 
-Curious about the `; cd my_app` part? When we finish the next step, we'll be inside our newly created project folder.
-
 A quick explanation of the command flags and options for our initial `docker run` command:
  - `--rm` will remove the container and it's contents after we finish - the project skeleton will remain in our filesystem, tho, as we're...
  - `-v $(pwd):/usr/src` ...mounting the current directory inside the container's `/usr/src` directory. All of the files in our current directory will be accessible inside our temporary container at the specified `/usr/src` path.
@@ -23,6 +21,8 @@ A quick explanation of the command flags and options for our initial `docker run
  - `ruby:2.3.1` is the base image and version we're using for our temporary container.
 
  - `bash` is the command we're using to start the container.
+
+Curious about the `; cd my_app` part? That's so when we finish the following step, we'll be inside our newly created project folder...
 
 Now, once Docker downloaded the image and started the container - and we're inside of it, and using the bash command-line prompt, we can do our business:
 
