@@ -30,21 +30,28 @@ Now, once Docker downloaded the image and started the container - and we're insi
 # We install Rails first...
 gem install rails
 
-# Then let's just make sure we're on the folder we want to create our project in:
+# Then let's just make sure we're on the folder we want to create our project
+# in:
 ls -lah
 
 # Did you saw the files that existed in your workspace? 
 
-# Next, let's make sure Rails was installed and can run the project create command:
+# Next, let's make sure Rails was installed and can run the project create
+# command:
 rails new --help
 
-# Last, we'll create the project skeleton (your options may vary) - but let's disable running bundler after the project creation, as it may take a couple of minutes, and we'll end up removing this container, so the install is of no use here:
+# Last, we'll create the project skeleton (your options may vary) - but let's
+# disable running bundler after the project creation, as it may take a couple
+# of minutes, and we'll end up removing this container, so the install is of
+# no use here:
 rails new my_app --database=postgresql --skip-bundle
 
-# We've finished! Let's exit the container and look for our newly generated project skeleton:
+# We've finished! Let's exit the container and look for our newly generated
+# project skeleton:
 exit
 
-# Now you'll notice that your'e looking to the actual project files in your host :)
+# Now you'll notice that your'e looking to the actual project files in your
+# host :)
 ```
 
 ## 2: Complete the project
@@ -65,9 +72,9 @@ WORKDIR /usr/src/app
 # 3: We'll add the app's binaries path to $PATH:
 ENV HOME=/usr/src/app PATH=/usr/src/app/bin:$PATH
 
-# 4: Install node as a javascript runtime for asset compilation. Blatantly ripped off
-# from the official Node Docker image's Dockerfile. GPG keys listed at 
-# https://github.com/nodejs/node
+# 4: Install node as a javascript runtime for asset compilation. Blatantly
+# ripped off from the official Node Docker image's Dockerfile. GPG keys
+# listed at https://github.com/nodejs/node
 RUN set -ex \
   && for key in \
     9554F04D7259F04124DE6B476D5A82AC7E37093B \
@@ -90,8 +97,8 @@ RUN set -ex \
   && tar -xJf "node-v$NODE_VERSION-linux-x64.tar.xz" -C /usr/local --strip-components=1 \
   && rm "node-v$NODE_VERSION-linux-x64.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt
 
-# 5: Install the current project gems - they can be safely changed later during
-# development via `bundle install` or `bundle update`:
+# 5: Install the current project gems - they can be safely changed later
+# during development via `bundle install` or `bundle update`:
 ADD Gemfile* /usr/src/app/
 RUN set -ex && bundle install
 ```
@@ -153,7 +160,8 @@ set -e
 : ${APP_SETUP_LOCK:="$APP_TEMP_PATH/setup.lock"}
 : ${APP_SETUP_WAIT:="5"}
 
-# 1: Define the functions lock and unlock our app containers setup processes:
+# 1: Define the functions lock and unlock our app containers setup
+# processes:
 function lock_setup { mkdir -p $APP_TEMP_PATH && touch $APP_SETUP_LOCK; }
 function unlock_setup { rm -rf $APP_SETUP_LOCK; }
 function wait_setup { echo "Waiting for app setup to finish..."; sleep $APP_SETUP_WAIT; }
@@ -170,25 +178,25 @@ then
   # 5: Wait until the setup 'lock' file no longer exists:
   while [ -f $APP_SETUP_LOCK ]; do wait_setup; done
 
-  # 6: 'Lock' the setup process, to prevent a race condition when the project's
-  # app containers will try to install gems and setup the database concurrently:
+  # 6: 'Lock' the setup process, to prevent a race condition when the
+  # project's app containers will try to install gems and setup the
+  # database concurrently:
   lock_setup
 
-  # 7: Check if the database exists, or setup the database if it doesn't, as it is
-  # the case when the project runs for the first time.
+  # 7: Check if the database exists, or setup the database if it doesn't,
+  # as it is the case when the project runs for the first time.
   #
-  # We'll use a custom script `check_db` (inside our app's `bin` folder), instead
-  # of running `rails db:version` to avoid loading the entire rails app for this
-  # simple check:
+  # We'll use a custom script `check_db` (inside our app's `bin` folder),
+  # instead of running `rails db:version` to avoid loading the entire rails
+  # app for this simple check:
   rails db:version || setup
 
   # 8: 'Unlock' the setup process:
   unlock_setup
 
-  # 9: If the command to execute is 'rails server', then force it to write the
-  # pid file into a non-shared container directory. Suddenly killing and removing
-  # app containers without this would leave a pidfile in the project's tmp dir,
-  # preventing the app container from starting up on further attempts:
+  # 9: If the command to execute is 'rails server', then we must remove any
+  # pid file present. Suddenly killing and removing app containers might leave
+  # this file, and prevent rails from starting-up if present:
   if [[ "$2" = "s" || "$2" = "server" ]]; then rm -rf /usr/src/app/tmp/pids/server.pid; fi
 fi
 
@@ -196,7 +204,7 @@ fi
 exec "$@"
 ```
 
-Be sure to add execute permissions to the file by running `chmod +x development-entrypoint` after creating this file.
+**Be sure to add execute permissions to the file by running `chmod +x development-entrypoint` after creating this file.**
 
 ### 2.3 Create the Docker Compose file:
 
@@ -215,7 +223,9 @@ services:
   postgres:
     image: postgres:9.5.4 # We'll use the official postgres image.
     volumes:
-      - postgres-data:/var/lib/postgresql/data # Mounts a persistable volume inside the postgres data folder, so we don't lose the created databases when this container is removed.
+      # Mounts a persistable volume inside the postgres data folder, so we don't lose
+      # the created databases when this container is removed.
+      - postgres-data:/var/lib/postgresql/data
     environment:
       POSTGRES_PASSWORD: s0m3p455 # The password we'll use to access the databases.
 
@@ -223,7 +233,8 @@ services:
     build:
       context: .
       dockerfile: dev.Dockerfile
-    image: my-namespace/my-app:development # The name our development image will use
+    # The name our development image will use:
+    image: my-namespace/my-app:development
     command: rails server -b 0.0.0.0 -p 3000
     ports: [ "3000:3000" ] # This will bind your port 3000 with the container's port 3000, so we can use 'localhost:3000' to see our Rails app
     links: [ "postgres:db" ] # Makes the postgres service visible at hostname 'db' from this container
@@ -319,8 +330,9 @@ Now we're ready to share our code. The only thing needed from now on to run the 
 # Start the whole project:
 docker-compose up -d # Visit http://localhost:3000 to see it running!
 
-# Attach our terminal to the 'web' container (it must be running):
-docker attach myapp_web_1 # Notice that we use the created container name, not the service name
+# Attach our terminal to the 'web' container (it must be running) - notice that
+# we must use the created container name, not the service name:
+docker attach myapp_web_1 
 
 # Run one-off commands when the web container is not running:
 docker-compose run --rm web bash # or `rails console`, etc
@@ -329,4 +341,4 @@ docker-compose run --rm web bash # or `rails console`, etc
 docker-compose exec web bash
 ```
 
-You and your teammates can try these same commands on a freshly cloned copy of the project, and see it running in a matter of minutes.
+You and your teammates can try these same commands on a freshly cloned copy of the project, and let them see it running automagically in a matter of minutes.
