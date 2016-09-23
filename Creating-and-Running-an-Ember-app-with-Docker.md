@@ -171,3 +171,9 @@ unlock_setup
 exec "$@"
 
 ```
+
+Also, ensure the script has execute permissions:
+
+```bash
+chmod +x development-entrypoint
+```
