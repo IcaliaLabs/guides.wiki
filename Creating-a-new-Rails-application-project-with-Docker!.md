@@ -260,7 +260,8 @@ services:
     environment:
       # Notice that this is the DB we'll use:
       DATABASE_URL: postgres://postgres:s0m3p455@db:5432/my_app_development
-      # We'll use this env variable to make the log output gets directed to Docker:
+      # We'll use this env variable to make the log output gets directed
+      # to Docker:
       RAILS_LOG_TO_STDOUT: "true"
 ```
 
@@ -318,10 +319,13 @@ We're almost done, but due to the fact that we've not created any migration or t
 So we'll need to create the database (and also re-create the missing Gemfile.lock file!) and work out our first database migration before we can finally commit some code into Git and share it with our fellow teammates:
 
 ```bash
-# This will run bash again in our development container, this time with the database online via Compose:
+# This will run bash again in our development container, this time with the
+# database online via Compose:
 docker-compose run --rm web bash
 
-# Now that we're inside, we must use bundler to re-create the Gemfile.lock, which is missing because it resides in the image we built only... but we want it on the code to be able to commit it into Git:
+# Now that we're inside, we must use bundler to re-create the Gemfile.lock,
+# which is missing because it resides in the image we built only... but we
+# want it on the code to be able to commit it into Git:
 bundle
 
 # Next, let's create the database:
