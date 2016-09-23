@@ -1,0 +1,179 @@
+# Creating a new Rails application with Docker
+
+You certainly won't need anything installed other than Docker to create Ruby apps...
+
+## 1: Generating the project
+
+The idea is to mount the current folder into a temporary Ruby container using the official Ruby image from Docker Hub, then install Rails inside this temporary container, and then create the project skeleton using the `rails new` command.
+
+```bash
+# Start bash inside a Ruby container:
+docker run --rm -v $(pwd):/usr/src -w /usr/src -ti ruby:2.3.1 bash
+```
+
+A quick explanation of the command flags and options for our initial `docker run` command:
+ - `--rm` will remove the container and it's contents after we finish - the project skeleton will remain in our filesystem, tho, as we're...
+ - `-v $(pwd):/usr/src` ...mounting the current directory inside the container's `/usr/src` directory. All of the files in our current directory will be accessible inside our temporary container at the specified `/usr/src` path.
+ - `-w /usr/src` will start our container in this directory, so we won't need to navigate through the container's filesystem to do our business.
+
+ - `-ti` enables the interactive mode. Mandatory if we need to issue commands and review the output when we do our stuff.
+
+ - `ruby:2.3.1` is the base image and version we're using for our temporary container.
+
+ - `bash` is the command we're using to start the container.
+
+Now, once Docker downloaded the image and started the container - and we're inside of it, and using the bash command-line prompt, we can do our business:
+
+```bash
+# We install Rails first...
+gem install rails
+
+# Then let's just make sure we're on the folder we want to create our project in:
+ls -lah
+
+# Did you saw the files that existed in your workspace? 
+
+# Next, let's make sure Rails was installed and can run the project create command:
+rails new --help
+
+# Last, we'll create the project skeleton (your options may vary) - but let's disable running bundler after the project creation, as it may take a couple of minutes, and we'll end up removing this container, so the install is of no use here:
+rails new my_app --database=postgresql --skip-bundle
+
+# We've finished! Let's exit the container and look for our newly generated project skeleton:
+exit
+
+# Back in the host, let's change into our new app directory:
+cd my_app
+```
+
+## 2: Complete the project
+
+Now we'll need to create and/or change a couple of files so we can start the services our app will use (i.e. Database, etc) and to start our app in the future. At the very least, we'll need to create/change the following files:
+
+### 2.1 Create the development Dockerfile
+On most of the cases, we'll need to add software apart from what is available in the official ruby image we used earlier on (i.e. add NodeJS as the javascript runtime for asset compilation via Sprockets). That's where having a Dockerfile to create our version of the base image comes handy.
+
+Create a file named `dev.Dockerfile` at the root of the project:
+```dockerfile
+# 1: Use ruby 2.3.1 as base:
+FROM ruby:2.3.1
+
+# 2: We'll set the application path as the working directory
+WORKDIR /usr/src/app
+
+# 3: We'll add the app's binaries path to $PATH:
+ENV HOME=/usr/src/app PATH=/usr/src/app/bin:$PATH
+
+# 4: Install node as a javascript runtime for asset compilation. Blatantly ripped off
+# from the official Node Docker image's Dockerfile. GPG keys listed at 
+# https://github.com/nodejs/node
+RUN set -ex \
+  && for key in \
+    9554F04D7259F04124DE6B476D5A82AC7E37093B \
+    94AE36675C464D64BAFA68DD7434390BDBE9B9C5 \
+    0034A06D9D9B0064CE8ADF6BF1747F4AD2306D93 \
+    FD3A5288F042B6850C66B31F09FE44734EB7990E \
+    71DCFD284A79C3B38668286BC97EC7A07EDE3FC1 \
+    DD8F2338BAE7501E3DD5AC78C273792F7D83545D \
+    B9AE9905FFD7803F25714661B63B535A4C206CA9 \
+    C4F0DFFF4E8C1A8236409D08E73BC641CC11F4C8 \
+  ; do \
+    gpg --keyserver ha.pool.sks-keyservers.net --recv-keys "$key"; \
+  done \
+  && export NPM_CONFIG_LOGLEVEL=info \
+  && export NODE_VERSION=6.3.1 \
+  && curl -SLO "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-x64.tar.xz" \
+  && curl -SLO "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc" \
+  && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc \
+  && grep " node-v$NODE_VERSION-linux-x64.tar.xz\$" SHASUMS256.txt | sha256sum -c - \
+  && tar -xJf "node-v$NODE_VERSION-linux-x64.tar.xz" -C /usr/local --strip-components=1 \
+  && rm "node-v$NODE_VERSION-linux-x64.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt
+
+# 5: Install the current project gems - they can be safely changed later during
+# development via `bundle install` or `bundle update`:
+ADD Gemfile* /usr/src/app/
+RUN set -ex && bundle install
+```
+#### 2.1.1 Recommended: Add a .dockerignore file
+
+Just as the `.gitignore` file let's us exclude files from the Git project, we can use a `.dockerignore` file to keep unwanted files in the project - mostly log files, undesired artifacts, etc - from making it into our image and prevent changes on these from invalidating the image cache:
+
+Create a `.dockerignore` file at the root of the project:
+```
+# Ignore version control files:
+.git/
+.gitignore
+
+# Ignore docker and environment files:
+*Dockerfile
+docker-compose*.yml
+*.env
+development-entrypoint
+.dockerignore
+
+# Ignore log files:
+log/*.log
+
+# Ignore temporary files:
+tmp/
+
+# Ignore test files:
+.rspec
+Guardfile
+spec/
+
+# Ignore OS artifacts:
+**/.DS_Store
+
+.rspec
+
+# 3: Ignore Development container's Home artifacts:
+# 3.1: Ignore bash / IRB / Byebug history files
+.bash_history
+.byebug_hist
+.byebug_history
+.pry_history
+.guard_history
+
+# 3.3: bundler stuff
+.bundle/*
+```
+
+### 2.2 Create the Docker Compose file:
+
+You may want to do something like this:
+```yml
+version: "2"
+
+volumes:
+  postgres-data:
+    driver: local
+  app-gems:
+    driver: local
+
+services:
+
+  postgres:
+    image: postgres:9.5.4 # We'll use the official postgres image.
+    volumes:
+      - postgres-data:/var/lib/postgresql/data # Mounts a persistable volume inside the postgres data folder, so we don't lose the created databases when this container is removed.
+    environment:
+      POSTGRES_PASSWORD: s0m3p455 # The password we'll use to access the databases.
+
+  web:
+    build:
+      context: .
+      dockerfile: dev.Dockerfile
+    image: my-namespace/my-app:development # The name our development image will use
+    command: rails server -b 0.0.0.0 -p 3000
+    ports: [ "3000:3000" ] # This will bind your port 3000 with the container's port 3000, so we can use 'localhost:3000' to see our Rails app
+    links: [ "postgres:db" ] # Makes the postgres service visible at hostname 'db' from this container
+    entrypoint: /usr/src/app/development-entrypoint
+    volumes:
+      - .:/usr/src/app # Mounts the app code (".") into the container's "/usr/src/app" folder
+      - app-gems:/usr/local/bundle # Mounts a persistable volume in the installed gems folder, so we can add gems to the app without having to build the development image again.
+    stdin_open: true # Keeps the stdin open, so we can attach to our app container's process and do byebug stuff
+    tty: true # allows us to send signals (CTRL+C, CTRL+P + CTRL+Q) into the container:
+    environment:
+      DATABASE_URL: postgres://postgres:s0m3p4ss@db:5432/my_app_development # Notice that this is the DB we'll use
+```
