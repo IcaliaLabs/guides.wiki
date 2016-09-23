@@ -67,10 +67,13 @@ docker build --pull --rm -t my-namespace/my-ember-app:development -f dev.Dockerf
 Now that we've successfully built our development image, let's use it to create the project:
 
 ```bash
-# Run a container with the current directory mounted, so we can create the project skeleton inside it:
+# Run a container with the current directory mounted, so we can create the
+# project skeleton inside it:
 docker run --rm -v $(pwd):/usr/src/app -ti my-namespace/my-ember-app:development bash ; cd my-ember-app
 
-# Once inside the container, let ember-cli create the app skeleton for you - we'll skip the dependency installation, as the dependency list is HUGE and it may hang the terminal:
+# Once inside the container, let ember-cli create the app skeleton for you
+# - we'll skip the dependency installation, as the dependency list is HUGE
+# and it may hang the terminal:
 ember new my-ember-app --skip-npm --skip-bower
 
 # Now, let's move our development Dockerfile inside the project:
@@ -122,4 +125,49 @@ services:
       - 35730:35730
     environment:
       SOME_URL: whatever
+```
+
+### 2.2: The development entrypoint:
+
+In nodejs projects, the only way we can install npm/bower/etc dependencies automatically is by using a development entrypoint script. Note that on step 1 we included the NPM package `check-dependencies`, which
+will help us to check if the dependencies have been installed or not:
+
+```bash
+#! /bin/bash
+
+# The Docker App Container's development entrypoint.
+# This is a script used by the project's Docker development environment to
+# setup the app containers and databases upon runnning.
+set -e
+
+: ${APP_PATH:="/usr/src/app"}
+: ${APP_TEMP_PATH:="$APP_PATH/tmp"}
+: ${APP_SETUP_LOCK:="$APP_TEMP_PATH/setup.lock"}
+: ${APP_SETUP_WAIT:="5"}
+
+# 1: Define the functions lock and unlock our app containers setup
+# processes:
+function lock_setup { mkdir -p $APP_TEMP_PATH && touch $APP_SETUP_LOCK; }
+function unlock_setup { rm -rf $APP_SETUP_LOCK; }
+function wait_setup { echo "Waiting for app setup to finish..."; sleep $APP_SETUP_WAIT; }
+
+# 2: 'Unlock' the setup process if the script exits prematurely:
+trap unlock_setup HUP INT QUIT KILL TERM EXIT
+
+# 3: Wait until the setup 'lock' file no longer exists:
+while [ -f $APP_SETUP_LOCK ]; do wait_setup; done
+
+# 4: 'Lock' the setup process, to prevent a race condition with
+# another container trying to install dependencies:
+lock_setup
+
+# 5: Check or install npm/bower dependencies:
+check-dependencies || npm install && bower install
+
+# 6: 'Unlock' the setup process:
+unlock_setup
+
+# 9: Execute the given or default command:
+exec "$@"
+
 ```
