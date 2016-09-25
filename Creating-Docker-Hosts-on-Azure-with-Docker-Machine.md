@@ -32,3 +32,9 @@ docker-machine create \
   - `azure-image`: The base image used for the VM - Get a list using Azure CLI: `azure vm image list --location southcentralus --publisher credativ`
   - `azure-size`: The size of your VM - Get a list using Azure CLI: `azure vm sizes --location southcentralus`
   - `azure-subscription-id`: The ID of the subscription you want to use to create the VM. You can check out your available subscription ID's using Azure CLI: `azure account list`
+
+## Dude, where's my configuration???
+
+If you followed this guide correctly, the configuration **is not** at `/etc/defaults/docker`...
+
+...it's at `/etc/systemd/system/docker.service`, because it's using systemd (see [custom-docker-daemon-options for Systemd](https://docs.docker.com/engine/admin/systemd/#/custom-docker-daemon-options))
