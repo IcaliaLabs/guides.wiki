@@ -1,0 +1,34 @@
+# Creating Docker Hosts on Microsoft Azure using Docker Machine
+
+## Almost ready
+
+Also, while it's not required at all, you might still want to have the Azure CLI to check the names of the VM images you wish to use, as well as the VM sizes available:
+
+```bash
+brew update && brew install azure-cli
+```
+
+## Ready?
+
+You can check out all of the options available by running:
+
+```bash
+docker-machine create --driver azure
+```
+
+For now, I'll put here the command I use to create them. Notice that since I prefer using Debian Jessie instead of Ubuntu Server for my Docker Hosts, I'll set that option in this example:
+
+```bash
+docker-machine create \
+ --driver azure \
+ --azure-image "credativ:Debian:8:latest" \
+ --azure-location "southcentralus" \
+ --azure-resource-group "Icalia-Project" \
+ --azure-size "Standard_D1_v2" \
+ --azure-ssh-user "the_user_you_want_to_use" \
+ --azure-subscription-id "000aaa0a-your-subs-crip-tionIDaa0a00a" \
+ --engine-label "data-host=true"
+```
+  - `azure-image`: The base image used for the VM - Get a list using Azure CLI: `azure vm image list --location southcentralus --publisher credativ`
+  - `azure-size`: The size of your VM - Get a list using Azure CLI: `azure vm sizes --location southcentralus`
+  - `azure-subscription-id`: The ID of the subscription you want to use to create the VM. You can check out your available subscription ID's using Azure CLI: `azure account list`
