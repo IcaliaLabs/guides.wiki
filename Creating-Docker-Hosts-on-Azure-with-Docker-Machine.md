@@ -33,6 +33,11 @@ docker-machine create \
   - `azure-size`: The size of your VM - Get a list using Azure CLI: `azure vm sizes --location southcentralus`
   - `azure-subscription-id`: The ID of the subscription you want to use to create the VM. You can check out your available subscription ID's using Azure CLI: `azure account list`
 
+## Docker commands in the host
+
+They won't work, as docker-machine does not add the user to the docker group...
+...we need to add out user to the `docker` group (TODO: Remember which command is it)
+
 ## Dude, where's my configuration???
 
 If you followed this guide correctly, the configuration **is not** at `/etc/defaults/docker`...
