@@ -49,3 +49,7 @@ docker-machine ssh my-docker-host-01 sudo gpasswd -a ${USER} docker
 If you followed this guide correctly, the configuration **is not** at `/etc/defaults/docker`...
 
 ...it's at `/etc/systemd/system/docker.service`, because it's using systemd (see [custom-docker-daemon-options for Systemd](https://docs.docker.com/engine/admin/systemd/#/custom-docker-daemon-options))
+
+## What about swarm options on docker-machine?
+
+Right now (version 0.8.1), they won't use the native swarm available on docker >= 1.12, so I don't use it at all.
