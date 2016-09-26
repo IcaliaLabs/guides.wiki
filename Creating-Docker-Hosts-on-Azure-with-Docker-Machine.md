@@ -27,7 +27,8 @@ docker-machine create \
  --azure-size "Standard_D1_v2" \
  --azure-ssh-user "the_user_you_want_to_use" \
  --azure-subscription-id "000aaa0a-your-subs-crip-tionIDaa0a00a" \
- --engine-label "data-host=true"
+ --engine-label "data-host=true" \
+ my-docker-host-01
 ```
   - `azure-image`: The base image used for the VM - Get a list using Azure CLI: `azure vm image list --location southcentralus --publisher credativ`
   - `azure-size`: The size of your VM - Get a list using Azure CLI: `azure vm sizes --location southcentralus`
@@ -35,8 +36,13 @@ docker-machine create \
 
 ## Docker commands in the host
 
-They won't work, as docker-machine does not add the user to the docker group...
-...we need to add out user to the `docker` group (TODO: Remember which command is it)
+Before attempting to issue docker commands *inside the host* (i.e. entering via SSH using `docker-machine ssh my-docker-host`), you'll need to add the ssh user of the machine you just created to the docker group.
+
+If you followed the instructions (using the Debian Jessie VM Image), then you'll need to issue the following command right after you've created the host:
+
+```bash
+docker-machine ssh my-docker-host-01 sudo gpasswd -a ${USER} docker
+```
 
 ## Dude, where's my configuration???
 
