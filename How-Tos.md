@@ -18,6 +18,7 @@ Feel free to give feedback, or add any on the corresponding category.
 * [Setup Rubocop for Rails apps](https://github.com/IcaliaLabs/guides/wiki/Setup-Rubocop-for-Rails-apps)
 * [Setup Reek for Rails apps](https://github.com/IcaliaLabs/guides/wiki/Setup-Reek-for-Rails-apps)
 * [Setup Codeclimate for Rails apps](https://github.com/IcaliaLabs/guides/wiki/Setup-Codeclimate-for-Rails-apps)
+* [Google Map Key](https://github.com/IcaliaLabs/guides/wiki/Configure-Google-Maps-Key)
 
 ## Deployment
 
