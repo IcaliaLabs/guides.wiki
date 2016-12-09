@@ -2,6 +2,25 @@ In order to keep the development, staging and production databases in sync, just
 
 ## Synchronization
 
+### Using `parity` to sync in one command
+
+`parity` is a simple tool to work with production, staging and development environments, you can sync to development from production, staging from production, development from staging and so on.
+
+You need to have `brew` installed to install `parity`
+
+After you've installed `brew` follow the following steps:
+
+1. Clone [icalialabs/parity](git@github.com:IcaliaLabs/parity.git)
+2. run `brew tap thoughtbot/formulae`
+3. change to `feature/add-dockerized-development-support`
+4. run `rake package:osx`
+5. run `mv parity-1.0.0-osx.tar.gz parity-development.tar.gz`
+6. check where your brew setup stores cached files `brew --cache` (for me it's /Users/user/Library/Caches/Homebrew)
+7. run `mv parity-development.tar.gz /Users/walreyes/Library/Caches/Homebrew`
+8. finally `brew install parity --devel`
+
+After these steps you should be able to run commands like `production backup`, `development restore-from production` or `staging restore-from production`. Have fun!
+
 #### Copying the production app's data to the staging app's database
 
 Type in the following command in the terminal, replacing the app names and database colors with the appropriate values. The database color can be found by looking at the Heroku dashboard for the app (in the add-on section).
