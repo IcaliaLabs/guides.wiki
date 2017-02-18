@@ -2,7 +2,7 @@
 
 **[UPDATE]** Since UCP started using Swarm Mode instead of the Swarm "standalone" (some weeks after this was first written), re-configuring the Docker Engine to add labels is no longer necessary. Use:
   * Either `docker node update --label-add` or the UCP UI to add labels to nodes
-  * `node.labels.data-host == true` constraint tags - even better on the 'deploy.placement.constraints:' key if your'e using Docker 1.13 along with `docker stack deploy --compose-file` command
+  * `node.labels.[*your-label*] == [*your-value*]` constraint tags - even better under the `deploy.placement.constraints` key if your'e using Docker 1.13 along with `docker stack deploy --compose-file` command
 
 # Swarm scheduling, constraints and Docker Compose
 
