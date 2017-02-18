@@ -4,9 +4,9 @@
   * Either `docker node update --label-add` or the UCP UI to add labels to nodes
   * `node.labels.data-host == true` constraint tags - even better on the 'deploy.placement.constraints:' key if your'e using Docker 1.13 along with `docker stack deploy --compose-file` command
 
-This was an embarrassing hard to find info... which was apparently right under our noses.
-
 # Swarm scheduling, constraints and Docker Compose
+
+This was an embarrassing hard to find info... which was apparently right under our noses.
 
 ## Engine/Node labels
 
