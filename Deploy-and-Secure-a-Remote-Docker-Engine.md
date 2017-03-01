@@ -1,4 +1,4 @@
-# Setup a remote Docker Engine
+# Deploy and Secure a Remote Docker Engine
 
 This guide assumes that the engine is going to be installed on a Debian Jessie machine, which uses
 systemd to start the docker daemon. This part of the guide is based on:
