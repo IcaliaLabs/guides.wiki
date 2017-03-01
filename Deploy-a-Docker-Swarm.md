@@ -17,6 +17,6 @@ Although you can launch services and stacks from any of the swarm manager nodes,
 to connect your host's docker client - where you have all of your compose files & other configs - to
 any of the remote swarm managers.
 
-The guide to setup a remote engine & accessing it from your computer was moved here: [Setup a remote Docker Engine](./REMOTE_DOCKER_ENGINE_SETUP.md)
+The guide to setup a remote engine & accessing it from your computer was moved here: [Deploy and Secure a Remote Docker Engine](./Deploy-and-Secure-a-Remote-Docker-Engine)
 
 ### 2: Creating the swarm and adding more nodes to it
