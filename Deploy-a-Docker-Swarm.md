@@ -88,7 +88,9 @@ yssymyqcam5t6czmzx11nakl3    demo-public-01   Ready   Active
 
 Be sure your'e seeing all the nodes you deployed.
 
-## 2: Deploy your apps to the cluster
+## 2: Deploy your apps to the Swarm
+
+Still pointing your Docker client to the Swarm Manager, run:
 
 ```
 docker stack deploy --compose-file YOUR_DOCKER_COMPOSE_FILE.yml STACK_NAME
