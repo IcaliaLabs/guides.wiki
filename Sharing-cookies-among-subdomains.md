@@ -4,7 +4,7 @@ This is a guide on how to configure Rails apps to share cookies among subdomains
 
 Sharing cookies it's very easy with Rails, however, there are a few things to consider.
 
-1. **You need to checkout the Mozilla Foundation’s [Public Suffix List](https://publicsuffix.org/).** The reason is that companies like Heroku listed themselves so no cookie can be shared among subdomains. This means that for testing you cannot play sharing cookies with domains like herokuapp. If you add a custom domain (and therefore subdomains) you are good to go.
+1. **You need to checkout the Mozilla Foundation’s [Public Suffix List](https://publicsuffix.org/).** The reason is that companies like Heroku listed themselves so no cookie can be shared among subdomains. This means that for testing you cannot share cookies with domains like herokuapp. If you add a custom domain (and therefore subdomains) you are good to go.
 2. **Verify your Rails version.** Different version of Rails create different cookies. That means not only the process of creating cookies but also what type of serializer they use.
 3. **Verify your secret key base.** Depending on your Rails version you might have a secret_token.rb or secrets.yml. **ALL** the apps must have the same secret key base. This is because the secret key base is used for encryption.
 4. Verify your key. In your `session_store.rb`, `key` value **MUST** be the same in all your apps. _Bear in mind that you need different key values for different environments. We doubt you want to share your cookies among environments, however, that's up to you._
