@@ -9,6 +9,9 @@ You can find the bot bundle on `client/app/bundles/Bot`, if you go to this folde
 Containers are the components that have a direct communication with the redux store. They are the 'smart' components and they render a 'dump' components which only receive props to display stuff.
 
 * [Bot Container](https://github.com/IcaliaLabs/guides/wiki/react-app#bot-container)
+* [Bot Header Container](https://github.com/IcaliaLabs/guides/wiki/react-app#bot-header-container)
+* [User Input Container](https://github.com/IcaliaLabs/guides/wiki/react-app#user-input-container)
+
 
 ### Bot Container
 The Bot Container is the main container, it's the child of `BotApp` and the parent of everything else.
@@ -34,3 +37,5 @@ Renders the User Input Component.
 ** Responsible of: **
 * Dispatch the action to send the user message to the store.
 * Set the current type of user input (select, free text, tags, etc.)
+
+## Components
