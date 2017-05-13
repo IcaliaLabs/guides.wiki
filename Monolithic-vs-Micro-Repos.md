@@ -6,7 +6,7 @@ This is the guide in which we'll link to several articles pro/con, and try to es
 
 We encountered this problem with our own Foresight project, and we're thinking about using a monolithic repo for an upcoming refactoring/splitting of a client's web app into separate services.
 
-Maybe we should not only consider which kind of project it is, but actually consider the current project phase (is it starting? Are the separated app codebases mature enough to work in isolation?)
+Maybe we should not only consider which kind of project it is, but actually consider the current project phase (is it starting? Are the separated app codebases mature enough to work in isolation?) We might consider that a cluster of apps starts as a Monolithic Repo, and at some point it will make sense to split it into multiple repos (when the codebase and external services such as a dependable staging server)
 
 ## Pros vs Cons
 
