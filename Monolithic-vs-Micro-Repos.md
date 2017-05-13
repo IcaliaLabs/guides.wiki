@@ -16,7 +16,7 @@ Maybe we should not only consider which kind of project it is, but actually cons
 
 ### Monolithic Repo Cons:
 
-* Most of the available CI services won't distinguish / makes difficult to run tests for a particular app in a monolithic repository.
+* Most of the available CI services won't distinguish / makes difficult to run tests for a particular app in a monolithic repository - we actually have to take notice of this, and facilitate this in our Foresight stuff.
 
 
 ## Sources:
