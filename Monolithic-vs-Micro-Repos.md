@@ -24,6 +24,7 @@ Maybe we should not only consider which kind of project it is, but actually cons
 ### Pro Monolithic:
  * https://gist.github.com/arschles/5d7ba90495eb50fa04fc
  * http://gregoryszorc.com/blog/2014/09/09/on-monolithic-repositories/
+ * http://blog.shippable.com/our-journey-to-microservices-and-a-mono-repository
 
 ### Anti Monolithic:
  * https://gist.github.com/technosophos/9c706b1ef10f42014a06
