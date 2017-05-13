@@ -1,6 +1,8 @@
 # Monotlithic vs Micro Repos
 
-- Starting a discussion here - This is the guide in which we'll link to several articles pro/con, and try to establish when would it be best to use monolithic repositories and when it would be best to stick with normal, per-app repositories.
+(Starting a discussion here)
+
+This is the guide in which we'll link to several articles pro/con, and try to establish when would it be best to use monolithic repositories and when it would be best to stick with normal, per-app repositories.
 
 We encountered this problem with our own Foresight project, and we're thinking about using a monolithic repo for an upcoming refactoring/splitting of a client's web app into separate services.
 
