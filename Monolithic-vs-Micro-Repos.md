@@ -16,12 +16,13 @@ Maybe we should not only consider which kind of project it is, but actually cons
 
 ### Monolithic Repo Cons:
 
+* "humans struggle to tangibly understand domains that are theoretically separate when they are presented as colocated by the source code."  (see ["Microservices Architectural Patterns" Article](https://blog.codeship.com/microservices-architectural-patterns/))
 * Most of the available CI services won't distinguish / makes difficult to run tests for a particular app in a monolithic repository - we actually have to take notice of this, and facilitate this in our Foresight stuff.
 
 ## Sources:
 
 ### Neutral:
- * https://blog.codeship.com/microservices-architectural-patterns/
+ * https://blog.codeship.com/microservices-architectural-patterns/ (Although it states that humans struggle to 
 
 ### Pro Monolithic:
  * https://gist.github.com/arschles/5d7ba90495eb50fa04fc
