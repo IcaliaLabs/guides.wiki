@@ -18,8 +18,10 @@ Maybe we should not only consider which kind of project it is, but actually cons
 
 * Most of the available CI services won't distinguish / makes difficult to run tests for a particular app in a monolithic repository - we actually have to take notice of this, and facilitate this in our Foresight stuff.
 
-
 ## Sources:
+
+### Neutral:
+ * https://blog.codeship.com/microservices-architectural-patterns/
 
 ### Pro Monolithic:
  * https://gist.github.com/arschles/5d7ba90495eb50fa04fc
