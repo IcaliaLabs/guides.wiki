@@ -34,3 +34,4 @@ Feel free to give feedback, or add any on the corresponding category.
 * [Sync staging & production databases with heroku](https://github.com/IcaliaLabs/guides/wiki/Sync-staging-&-production-databases-with-heroku)
 * [Dockerize a Rails application](https://github.com/IcaliaLabs/guides/wiki/Dockerize-a-Rails-application)
 * [Dockerize an Ember application](https://github.com/IcaliaLabs/guides/wiki/Dockerize-an-ember-application)
+* [Ruby applications with git pre commit hook](https://github.com/IcaliaLabs/guides/wiki/Ruby-applications-with-git-pre-commit-hook)
