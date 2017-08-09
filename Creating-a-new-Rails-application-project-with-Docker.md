@@ -206,7 +206,7 @@ exec "$@"
 
 ### 2.3 Create the Docker Compose file:
 
-You may want to do something like this:
+This is the `docker-compose.yml`. You may want to do something like this:
 ```yml
 version: "2"
 
