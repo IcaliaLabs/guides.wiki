@@ -32,7 +32,7 @@ gem install rails
 # in:
 ls -lah
 
-# Did you saw the files that existed in your workspace? 
+# Did you see the files that existed in your workspace? 
 
 # Next, let's make sure Rails was installed and can run the project create
 # command:
