@@ -6,7 +6,7 @@ The idea is to mount the current folder into a temporary Ruby container using th
 
 ```bash
 # Start bash inside a Ruby container:
-docker run --rm -v $(pwd):/usr/src -w /usr/src -ti ruby:2.3.1 bash ; cd my_app
+docker run --rm -v ${PWD}:/usr/src -w /usr/src -ti ruby:2.3.1 bash ; cd my_app
 ```
 
 A quick explanation of the command flags and options for our initial `docker run` command:
