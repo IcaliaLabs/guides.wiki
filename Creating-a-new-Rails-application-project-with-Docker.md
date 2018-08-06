@@ -26,7 +26,7 @@ Now, once Docker downloaded the image and started the container - and we're insi
 
 ```bash
 # We install Rails first...
-gem install rails
+gem install -N rails
 
 # Then let's just make sure we're on the folder we want to create our project
 # in:
