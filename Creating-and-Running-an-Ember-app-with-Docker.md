@@ -8,7 +8,7 @@ I should also note that this exact process applies for any nodejs app.
 
 File watching for changes on OSX and Windows was a minor issue a few months back. That's not an issue today, as Docker for Mac and Docker for Windows allows inotify on files to work :)
 
-However, a shortcoming inherent of anything NodeJS will amplify when working on Docker for Mac/Windows: Dependencies are stored **INSIDE** the app project folder, and the dependency list **IS INVARIABLY HUGE** (i.e. there will be a LOT of files). Mix in the fact that the performance of the shared filesystem between your host and your app container is slower than native, and you'll realize you'll need a little bit of patience than usual.
+However, a shortcoming inherent of anything NodeJS will amplify when working on Docker for Mac/Windows: Dependencies are stored **INSIDE** the app project folder, and the dependency list **IS INVARIABLY HUGE** (i.e. there will be a LOT of files). Mix in the fact that the performance of the shared filesystem between your host and your app container is slower than native, and you'll realize you'll need a little bit more patience than usual.
 
 ## 1: Create the ember app
 
