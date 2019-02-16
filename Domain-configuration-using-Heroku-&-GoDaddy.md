@@ -2,7 +2,7 @@ This is a guide on how to configure multiple domain providers with a Rails app (
 
 ## Setting up Heroku
 
-1. On the project folder you need to run the `heroku domains:add heroku domains:add www.example.com` where the `www.example.com` is your actual domain. Remember you can always add multiple domains this way.
+1. On the project folder you need to run the `heroku domains:add www.example.com` where the `www.example.com` is your actual domain. Remember you can always add multiple domains this way.
 
 ## Setting up GoDaddy
 
