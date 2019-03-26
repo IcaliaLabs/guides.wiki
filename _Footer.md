@@ -1,1 +1,1 @@
-That's how you link your Heroku app to GoDaddy!b m 
+That's how you link your Heroku app to GoDaddy!
