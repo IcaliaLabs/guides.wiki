@@ -22,7 +22,7 @@ Maybe we should not only consider which kind of project it is, but actually cons
 ## Sources:
 
 ### Neutral:
- * https://blog.codeship.com/microservices-architectural-patterns/ (Although it states that humans struggle to 
+ * https://blog.codeship.com/microservices-architectural-patterns/ (Although it states that humans struggle to tangibly understand domains that are theoretically separate when they are presented as colocated by the source code.)
 
 ### Pro Monolithic:
  * https://gist.github.com/arschles/5d7ba90495eb50fa04fc
